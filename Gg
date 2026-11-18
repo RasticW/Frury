@@ -735,7 +735,7 @@
     ]
   },
   {
-    "remarks": "🇦🇹 №3 LTE x8 трафик",
+    "remarks": "белые списки",
     "dns": {
       "servers": [
         {
@@ -817,7 +817,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany | LTE",
+    "remarks": "белые списки",
     "dns": {
       "servers": [
         { "address": "77.88.8.8", "domains": ["domain:luxe-mire.bond", "domain:svcgateway.online", "domain:winted.click", "domain:winted.live"], "skipFallback": true },
@@ -873,7 +873,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany | LTE 3",
+    "remarks": "белые списки",
     "dns": {
       "servers": [
         { "address": "77.88.8.8", "domains": ["domain:luxe-mire.bond", "domain:svcgateway.online", "domain:winted.click", "domain:winted.live"], "skipFallback": true },
