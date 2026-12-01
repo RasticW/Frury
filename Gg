@@ -786,34 +786,49 @@
       "servers": [
         "https://8.8.8.8/dns-query",
         "https://1.1.1.1/dns-query",
-        "1.1.1.1",
-        "8.8.8.8"
+        "localhost"
       ]
     },
     "routing": {
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "YT_BALANCER",
-          "selector": [
-            "yt-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 1,
-              "baselines": [
-                "250ms",
-                "500ms"
-              ],
-              "tolerance": 0.1
-            }
-          },
-          "fallbackTag": "yt-ru-kite"
-        }
-      ],
+      "domainStrategy": "AsIs",
       "rules": [
+        {
+          "type": "field",
+          "domain": [
+            "domain:ru",
+            "domain:su",
+            "domain:xn--p1ai",
+            "domain:moscow",
+            "domain:xn--80adxhks",
+            "domain:vk.com",
+            "domain:vk.me",
+            "domain:vkuser.net",
+            "domain:userapi.com",
+            "domain:mycdn.me",
+            "domain:yandex.net",
+            "domain:yandex.com",
+            "domain:yastatic.net",
+            "domain:yandexcloud.net",
+            "domain:2gis.com",
+            "domain:avito.st",
+            "domain:wbstatic.net"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "10.0.0.0/8",
+            "172.16.0.0/12",
+            "192.168.0.0/16",
+            "169.254.0.0/16",
+            "127.0.0.0/8",
+            "fc00::/7",
+            "fe80::/10"
+          ],
+          "outboundTag": "direct"
+        },
         {
           "type": "field",
           "protocol": [
@@ -824,7 +839,7 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "balancerTag": "YT_BALANCER"
+          "outboundTag": "proxy"
         }
       ]
     },
@@ -869,37 +884,7 @@
     ],
     "outbounds": [
       {
-        "tag": "yt-ru-kite",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "95.182.120.160",
-              "port": 443,
-              "users": [
-                {
-                  "id": "1d1f4600-e461-477c-8b3a-9805cad991fb",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "kite742.filebeam.website",
-            "publicKey": "xcTXD3of3Yt5hHdIwYGZ1LjMBgiL6sqj5J33J4U4ozM",
-            "shortId": "a7c31f92",
-            "spiderX": "/",
-            "fingerprint": "firefox"
-          }
-        }
-      },
-      {
-        "tag": "yt-eu-1",
+        "tag": "proxy",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -939,46 +924,6 @@
         }
       },
       {
-        "tag": "yt-eu-2",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "45.9.117.245",
-              "port": 55112,
-              "users": [
-                {
-                  "id": "bcbc3411-4050-4918-a8e3-bb9e5748ea39",
-                  "encryption": "none",
-                  "security": "auto",
-                  "level": 8
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "xhttp",
-          "security": "reality",
-          "realitySettings": {
-            "show": false,
-            "serverName": "www.cloudflare.com",
-            "fingerprint": "firefox",
-            "publicKey": "xPIdkqak4v4kl5auXIVUXun-VfMlaOQBuftK44i4An4",
-            "shortId": "eb7f20d8fede99",
-            "spiderX": "/f7f8120b09df0e6"
-          },
-          "xhttpSettings": {
-            "path": "/api/v1/sync-7f3c",
-            "mode": "stream-one",
-            "extra": {
-              "mode": "stream-one",
-              "xPaddingBytes": "100-1000"
-            }
-          }
-        }
-      },
-      {
         "tag": "direct",
         "protocol": "freedom"
       },
@@ -986,18 +931,7 @@
         "tag": "block",
         "protocol": "blackhole"
       }
-    ],
-    "burstObservatory": {
-      "pingConfig": {
-        "timeout": "3s",
-        "interval": "60s",
-        "sampling": 3,
-        "destination": "https://www.gstatic.com/generate_204"
-      },
-      "subjectSelector": [
-        "yt-"
-      ]
-    }
+    ]
   },
   {
     "remarks": "🇩🇪 DE • Германия",
